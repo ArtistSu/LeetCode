@@ -14,7 +14,7 @@ public class Java_433{
      * @TimeComplexity O(BL^2) B is the length of bank, L is the length of startGene(which is 8), O(B*L*4*L)
      * @SpaceComplexity O(BL)
      */
-    public int minMutation(String startGene, String endGene, String[] bank) {
+    public int minMutation_google_l4(String startGene, String endGene, String[] bank) {
         if(bank == null || bank.length == 0){
             return -1;
         }
