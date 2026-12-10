@@ -25,6 +25,10 @@ public class Java_17{
             "wxyz"  // 9
     };
 
+    /**
+     * @TimeComplexity O((4^n) * n) n is the length of digits
+     * @SpaceComplexity O(n)
+     */
     public List<String> letterCombinations_google_l4(String digits) {
         List<String> res = new ArrayList<>();
         if(digits == null || digits.length() == 0 ) return res;
