@@ -5,28 +5,34 @@ import java.util.*;
 /**
  * @author ArtistS
  * @tag Array Backtracking
- * @prb https://leetcode.com/problems/permutations/description/
- * Time complexity: O(n!)
- * Space complexity: O(n)
+ * @prb https://leetcode.com/problems/permutations/description/ Time complexity: O(n!) Space complexity: O(n)
  */
 public class Java_46 {
-    public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> res = new LinkedList<>();
-        dfsPermute(res, new LinkedList<Integer>(), nums);
+    /**
+     * Time complexity: O(n * n!)
+     * Space complexity: O(n * n!)
+     */
+    public List<List<Integer>> permute_google_l4(int[] nums) {
+        List<List<Integer>> res = new ArrayList<>();
+        boolean[] used = new boolean[nums.length];
+
+        backtrack(nums, res, new ArrayList<Integer>(), used);
+
         return res;
     }
 
-    public void dfsPermute(List<List<Integer>> res, List<Integer> tempList, int[] nums) {
-        if (tempList.size() == nums.length) {
-            res.add(new ArrayList<Integer>(tempList));
+    public void backtrack(int[] nums, List<List<Integer>> res, List<Integer> path, boolean[] used) {
+        if (path.size() == nums.length) {
+            res.add(new ArrayList<Integer>(path));
             return;
-        } else {
-            for (int num : nums) {
-                if (!tempList.contains(num)) {
-                    tempList.add(num);
-                    dfsPermute(res, tempList, nums);
-                    tempList.remove(tempList.size() - 1);
-                }
+        }
+        for (int i = 0; i < nums.length; i++) {
+            if (!used[i]) {
+                path.add(nums[i]);
+                used[i] = true;
+                backtrack(nums, res, path, used);
+                path.remove(path.size() - 1);
+                used[i] = false;
             }
         }
     }
