@@ -20,6 +20,7 @@ public class Java_27 {
     }
 
     public static void main(String[] args) {
+        System.out.println("SYL");
         new Java_27().removeElement(new int[]{0,1,2,2,3,0,4,2}, 2);
     }
 }
